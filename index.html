@@ -5,41 +5,112 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Wanderways: Hearthstead</title>
 <meta name="description" content="A cozy idle runner. Run the four wandering roads, bonk grumpy critters, rebuild Hearthstead, and bring home the Compass needle a goose ate.">
+<meta property="og:title" content="Wanderways: Hearthstead">
+<meta property="og:description" content="A cozy idle runner. Run the four wandering roads, rebuild your village, and find out why the goose really did it.">
+<meta property="og:image" content="images/village.webp">
 <style>
-  :root { --paper: #f3e3c3; --ink: #3a2a1e; --wood: #7a4a2a; --gold: #e0a83a; --sky: #2b3a5c; }
+  :root { --paper: #f3e3c3; --paper-2: #ead3a8; --ink: #3a2a1e; --muted: #6b5440; --wood: #7a4a2a; --wood-dark: #4e2e18; --gold: #e0a83a; --sky: #22304f; --sky-2: #2f4470; }
   * { box-sizing: border-box; }
-  body { margin: 0; background: var(--sky); color: var(--ink); font-family: Georgia, "Times New Roman", serif; line-height: 1.55; }
-  header { text-align: center; padding: 40px 16px 24px; color: var(--paper); }
-  header h1 { font-size: clamp(2rem, 6vw, 3.4rem); margin: 0; letter-spacing: 0.02em; }
-  header p { font-size: 1.15rem; margin: 6px 0 0; opacity: 0.9; }
-  main { max-width: 860px; margin: 0 auto; padding: 0 16px 40px; }
-  .card { background: var(--paper); border: 4px solid var(--wood); border-radius: 10px; padding: 22px 24px; margin: 18px 0; }
-  .shots { display: grid; grid-template-columns: 1fr; gap: 12px; }
-  .shots img { width: 100%; border-radius: 6px; border: 3px solid var(--wood); }
-  @media (min-width: 700px) { .shots { grid-template-columns: 1fr 1fr; } .shots img:first-child { grid-column: span 2; } }
-  .badge { display: inline-block; background: var(--gold); color: var(--ink); font-weight: bold; padding: 8px 16px; border-radius: 8px; border: 3px solid var(--wood); }
-  footer { text-align: center; color: var(--paper); opacity: 0.85; padding: 16px; font-size: 0.95rem; }
-  footer a, .card a { color: inherit; }
+  body { margin: 0; background: var(--sky); color: var(--ink); font-family: Georgia, "Times New Roman", serif; line-height: 1.6; }
+  img { max-width: 100%; display: block; }
+  .wrap { max-width: 1040px; margin: 0 auto; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+
+  header { text-align: center; color: var(--paper); padding-block: 40px 22px; background: radial-gradient(ellipse at 50% 0%, var(--sky-2), var(--sky) 70%); }
+  header h1 { font-size: clamp(2.4rem, 7vw, 4rem); margin: 0; letter-spacing: 0.03em; text-shadow: 0 3px 0 var(--wood-dark); }
+  header .sub { font-size: clamp(1.05rem, 2.6vw, 1.35rem); margin: 4px 0 0; opacity: 0.92; font-style: italic; }
+  .hero-shot { width: 100%; height: auto; margin: 22px auto 0; border: 4px solid var(--wood); border-radius: 10px; box-shadow: 0 10px 30px rgba(0,0,0,0.45); }
+
+  .intro { background: var(--paper); border: 4px solid var(--wood); border-radius: 12px; padding: 24px 26px; margin: 26px auto; max-width: 760px; }
+  .intro p { margin: 0 0 12px; }
+  .intro .lead { font-size: 1.18rem; font-weight: bold; color: var(--wood-dark); }
+  .badge { display: inline-block; background: var(--gold); color: var(--ink); font-weight: bold; padding: 8px 18px; border-radius: 8px; border: 3px solid var(--wood); margin-top: 4px; }
+
+  .feature { display: grid; grid-template-columns: 1fr; gap: 18px; align-items: center; margin: 34px 0; }
+  .feature img { border: 4px solid var(--wood); border-radius: 10px; box-shadow: 0 8px 22px rgba(0,0,0,0.4); width: 100%; height: auto; }
+  .feature .text { color: var(--paper); min-width: 0; }
+  .feature h2 { font-size: clamp(1.45rem, 3.4vw, 2rem); margin: 0 0 8px; color: var(--gold); text-wrap: balance; }
+  .feature p { margin: 0 0 10px; font-size: 1.05rem; opacity: 0.95; max-width: 60ch; }
+  @media (min-width: 820px) {
+    .feature { grid-template-columns: 3fr 2fr; gap: 30px; }
+    .feature.flip { grid-template-columns: 2fr 3fr; }
+    .feature.flip .text { order: -1; }
+  }
+
+  .wide { margin: 40px 0; }
+  .wide img { border: 4px solid var(--wood); border-radius: 10px; box-shadow: 0 10px 30px rgba(0,0,0,0.45); width: 100%; height: auto; }
+  .wide .caption { color: var(--paper); text-align: center; margin-top: 12px; font-style: italic; opacity: 0.9; }
+
+  .list { background: var(--paper); border: 4px solid var(--wood); border-radius: 12px; padding: 22px 26px; margin: 40px auto; max-width: 760px; }
+  .list h2 { margin: 0 0 10px; color: var(--wood-dark); }
+  .list ul { margin: 0; padding-left: 1.2em; }
+  .list li { margin: 4px 0; }
+
+  footer { text-align: center; color: var(--paper); opacity: 0.85; padding: 18px 16px 28px; font-size: 0.95rem; }
+  footer a { color: inherit; }
 </style>
 </head>
 <body>
 <header>
-  <h1>Wanderways</h1>
-  <p>Hearthstead</p>
+  <div class="wrap">
+    <h1>Wanderways</h1>
+    <p class="sub">Hearthstead</p>
+    <img class="hero-shot" src="images/title.webp" alt="The title screen: eight of the twelve biomes side by side" width="1920" height="1080">
+  </div>
 </header>
-<main>
-  <section class="card">
-    <p>Gerald the goose ate the Great Compass's needle. Then he sneezed. Twelve times.</p>
+
+<main class="wrap">
+  <section class="intro">
+    <p class="lead">Gerald the goose ate the Great Compass's needle. Then he sneezed. Twelve times.</p>
     <p>Now the Four Roads wander, Hearthstead drifts, and the twelve grumpiest creatures out there each hold a shard. You were late to the village meeting, which in Hearthstead counts as volunteering.</p>
-    <p><strong>Wanderways: Hearthstead</strong> is a cozy idle runner. Run the roads (or let them run while you nap), bonk critters, befriend bosses who become your pen pals, rebuild and rearrange your own village, grow surprises in the Seed Patch, and find out why the goose really did it.</p>
-    <p><span class="badge">Coming soon to Google Play</span></p>
+    <p><strong>Wanderways: Hearthstead</strong> is a cozy idle runner. Run the roads (or let them run while you nap), rebuild your village, and find out why the goose really did it.</p>
+    <span class="badge">Coming soon to Google Play</span>
   </section>
-  <section class="shots">
-    <img src="images/title.png" alt="The title screen: eight biome columns at different times of day">
-    <img src="images/road.png" alt="Running through Glimmerreef">
-    <img src="images/village.png" alt="Hearthstead in winter during the Frostfire Feast">
+
+  <section class="feature">
+    <img src="images/road.webp" alt="Running through Greenleaf Forest with Makki the cat" width="1920" height="1080" loading="lazy">
+    <div class="text">
+      <h2>Four roads, twelve biomes</h2>
+      <p>West through the forest, East to the coast, Up into the snow, Down into the deep. Every biome has its own critters, its own treasure and its own music.</p>
+      <p>Bonk what wanders into you, scoop up coins, and bring a companion along. Put the phone down and the road keeps running.</p>
+    </div>
+  </section>
+
+  <section class="feature flip">
+    <img src="images/fight.webp" alt="Facing Admiral Undertow, the pirate crab, on the Tidelost Coast" width="1920" height="1080" loading="lazy">
+    <div class="text">
+      <h2>Grumpy, not evil</h2>
+      <p>Twelve shard-holders guard the roads, from a tree-sized warden to a pirate crab admiral. Step out of the glowing rings, hop the shockwaves, jump for the golden weak spot.</p>
+      <p>Beat one and it becomes your pen pal. They write back.</p>
+    </div>
+  </section>
+
+  <section class="wide">
+    <img src="images/village.webp" alt="Hearthstead in the Sunscorch look: a forge, a bakery, a gazebo and a garden arch" width="1920" height="900" loading="lazy">
+    <p class="caption">Your Hearthstead in the Sunscorch look. Every building takes a look from any of the twelve biomes.</p>
+  </section>
+
+  <section class="feature">
+    <img src="images/evening.webp" alt="The market square in Hearthstead on an autumn evening, lanterns lit" width="1920" height="900" loading="lazy">
+    <div class="text">
+      <h2>A village that's yours</h2>
+      <p>Rescue villagers and give them a home. Move every building where you like, paint paths, plant hedges and lanterns.</p>
+      <p>Seasons turn, evenings glow, and Gerald is always up to something.</p>
+    </div>
+  </section>
+
+  <section class="list">
+    <h2>What's in the bag</h2>
+    <ul>
+      <li>An idle runner you can play actively or not at all</li>
+      <li>Eight heroes to play, most of them met on the road (one of them is a goose)</li>
+      <li>Four companions, with looks to collect (and nicknames to give)</li>
+      <li>A Seed Patch full of surprises</li>
+      <li>A year-long story with an ending, and a goose who is sorry. Mostly.</li>
+      <li>Nothing to fail: lose a fight and you simply try again a little stronger</li>
+    </ul>
   </section>
 </main>
+
 <footer>
   <p><a href="privacy.html">Privacy policy</a> · <a href="terms.html">Terms of Service</a> · Contact: <a href="mailto:hearthstead.games@gmail.com">hearthstead.games@gmail.com</a></p>
   <p>© 2026 David Humme</p>
